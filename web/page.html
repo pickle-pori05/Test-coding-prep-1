@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meeting Room Booking</title>
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <h1>Meeting Room Booking</h1>
+
+  <!-- 1. Reservation form -->
+  <section>
+    <h2>Book a room</h2>
+
+    <label for="room">Room</label>
+    <select id="room">
+      <option value="01">Alpha</option>
+      <option value="02">Beta</option>
+      <option value="03">Gamma</option>
+    </select>
+
+    <label for="person">Name</label>
+    <input id="person" placeholder="Your name">
+
+    <label for="date">Date</label>
+    <input id="date" type="date">
+
+    <div class="row">
+      <div>
+        <label for="start">Start</label>
+        <input id="start" type="time" value="10:00">
+      </div>
+      <div>
+        <label for="end">End</label>
+        <input id="end" type="time" value="11:00">
+      </div>
+    </div>
+
+    <button id="bookButton">Book</button>
+
+    <!-- 2. Result message -->
+    <p id="message" class="message"></p>
+  </section>
+
+  <!-- 3. Booking list + 4. Cancel button -->
+  <section>
+    <h2>Bookings for this room and date</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Time</th><th>Name</th><th></th></tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+
+  <script src="page.js"></script>
+</body>
+</html>
