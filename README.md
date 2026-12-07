@@ -16,19 +16,21 @@ Overlapping bookings are refused.
 - Cancel a booking
 
 ## Project structure
+```text
 src/booking/
-├── Room.java # the 3 fixed rooms (enum)
-├── Booking.java # one booking (data)
-├── BookingService.java # all booking rules: book, list, cancel
-├── BookingServiceTest.java # JUnit 5 tests for the rules
-├── BookingApplication.java # starts the local server + 3 API routes
-└── HttpHelper.java # low-level HTTP helpers (read input, send JSON/files)
+├── Room.java                 # the 3 fixed rooms (enum)
+├── Booking.java              # one booking (data)
+├── BookingService.java       # all booking rules: book, list, cancel
+├── BookingServiceTest.java   # JUnit 5 tests for the rules
+├── BookingApplication.java   # starts the local server + 3 API routes
+└── HttpHelper.java           # low-level HTTP helpers (read input, send JSON/files)
 web/
-├── page.html # screen: form, message, booking list
+├── page.html                 # screen: form, message, booking list
 ├── page.css
-└── page.js # calls the API with fetch
-lib/ # JUnit 5 (junit-platform-console-standalone)
-Note.md # requirements, assumptions, design, build log
+└── page.js                   # calls the API with fetch
+lib/                          # JUnit 5 (junit-platform-console-standalone)
+Note.md                       # requirements, assumptions, design, build log
+```
 
 
 ## How to run
