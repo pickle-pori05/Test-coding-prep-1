@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meeting Room Booking</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 24px; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    label { display: block; margin: 8px 0 4px; font-size: 14px; }
+    input, select { padding: 6px; font-size: 14px; width: 100%; box-sizing: border-box; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    button { margin-top: 12px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+    #message { margin-top: 12px; padding: 8px; border-radius: 6px; display: none; }
+    .ok { background: #e6f4ea; color: #1e6b34; }
+    .error { background: #fdecea; color: #a12622; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <h1>Meeting Room Booking</h1>
+
+  <!-- 1. Reservation form -->
+  <section>
+    <h2>Book a room</h2>
+    <label>Room</label>
+    <select id="room">
+      <option value="01">Alpha</option>
+      <option value="02">Beta</option>
+      <option value="03">Gamma</option>
+    </select>
+    <label>Name</label>
+    <input id="person" placeholder="Your name">
+    <label>Date</label>
+    <input id="date" type="date">
+    <div class="row">
+      <div><label>Start</label><input id="start" type="time" value="10:00"></div>
+      <div><label>End</label><input id="end" type="time" value="11:00"></div>
+    </div>
+    <button onclick="book()">Book</button>
+    <!-- 2. Result message (success or error with reason) -->
+    <div id="message"></div>
+  </section>
+
+  <!-- 3. Booking list + 4. Cancel button -->
+  <section>
+    <h2>Bookings for this room and date</h2>
+    <table>
+      <thead><tr><th>#</th><th>Time</th><th>Name</th><th></th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("date").value = new Date().toISOString().slice(0, 10); // today by default
+
+    function showMessage(text, ok) {
+      const m = $("message");
+      m.textContent = text;
+      m.className = ok ? "ok" : "error";
+      m.style.display = "block";
+    }
+
+    async function book() {
+      const body = new URLSearchParams({
+        room: $("room").value, person: $("person").value,
+        date: $("date").value, start: $("start").value, end: $("end").value
+      });
+      const res = await fetch("/api/book", { method: "POST", body });
+      const data = await res.json();
+      showMessage(data.ok ? "Booked!" : data.error, data.ok);
+      loadList();
+    }
+
+    async function loadList() {
+      const res = await fetch(`/api/list?room=${$("room").value}&date=${$("date").value}`);
+      const bookings = await res.json();
+      $("list").innerHTML = "";
+      for (const b of bookings) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${b.id}</td><td>${b.start}–${b.end}</td><td></td>
+                        <td><button onclick="cancelBooking(${b.id})">Cancel</button></td>`;
+        tr.children[2].textContent = b.person; // safe: name shown as text
+        $("list").appendChild(tr);
+      }
+    }
+
+    async function cancelBooking(id) {
+      await fetch("/api/cancel", { method: "POST", body: new URLSearchParams({ id }) });
+      showMessage("Booking cancelled.", true);
+      loadList();
+    }
+
+    // reload the list when room or date changes
+    $("room").addEventListener("change", loadList);
+    $("date").addEventListener("change", loadList);
+    loadList();
+  </script>
+</body>
+</html>
