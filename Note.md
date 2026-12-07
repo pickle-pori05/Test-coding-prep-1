@@ -75,7 +75,7 @@
    - What I changed: fixed rooms (Alpha 01 / Beta 02 / Gamma 03), work hours 08:00, added booking ID, logic and test plan.
 
 ## 8. Tests & bugs
-- 
+- https://docs.google.com/spreadsheets/d/1Madg8G-04tG3OrujsOQ0gSfD1a2PvmJ0UT0MRrz_v5Y/edit?gid=0#gid=0
 
 ## 9. Not done / next steps
 -
